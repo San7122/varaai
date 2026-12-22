@@ -281,3 +281,12 @@ footer{border-top:1px solid rgba(233,180,76,.18);background:rgba(6,2,10,.72);bac
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+/* lead form */
+.lead-form{display:grid;gap:14px;max-width:520px;margin:0 auto 28px;text-align:left}
+.lead-form input,.lead-form select,.lead-form textarea{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(12,4,20,.65);color:var(--cream);font-family:var(--sans);font-size:1rem}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.lead-form button{width:100%}
+.lead-form button:disabled{opacity:.6}
+.lead-ok{color:#8ee6a8!important;margin:0!important;font-weight:700;text-align:center}
+.lead-err{color:#ff9d9d!important;margin:0!important;font-weight:700;text-align:center}

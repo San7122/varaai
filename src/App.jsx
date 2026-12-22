@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 const LINKEDIN = 'https://www.linkedin.com/in/sanjana-thakur-sunzoo/';
 const PORTFOLIO = 'https://sanjana-ai-labs.vercel.app/';
+const WHATSAPP = 'https://wa.me/9779810573457?text=' + encodeURIComponent('Hi Sanjana, mujhe VaraAI se website / AI ke baare mein baat karni hai. Free audit chahiye.');
 
 const ICONS = {
   ai: 'M12 3a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 2-1.4 3.4H9c0-1.4-.5-2.5-1.4-3.4C6.2 14.2 5 12.4 5 10a7 7 0 0 1 7-7Zm-3 18h6',
@@ -131,6 +132,18 @@ function HeroVisual() {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [leadState, setLeadState] = useState('idle');
+  const submitLead = async (e) => {
+    e.preventDefault();
+    setLeadState('sending');
+    const data = new FormData(e.target);
+    try {
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() });
+      if (!res.ok) throw new Error('failed');
+      setLeadState('sent');
+      e.target.reset();
+    } catch { setLeadState('error'); }
+  };
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -340,11 +353,32 @@ export default function App() {
         <section id="contact" className="tight-top">
           <div className="wrap">
             <div className="cta reveal">
-              <p className="eyebrow">Free consultation</p>
-              <h2>Have a project in mind?<br /><em>Let's build it beautifully.</em></h2>
-              <p>Tell us what you want to build. The first consultation is free — you pay nothing until scope and price are confirmed with you.</p>
+              <p className="eyebrow">Free 15-minute audit</p>
+              <h2>Startup ho? Budget kam hai?<br /><em>Koi baat nahi.</em></h2>
+              <p>Main personally tumhari website / WhatsApp flow dekh kar 3 specific leaks bataungi — lead kahan miss ho raha hai. Audit bilkul free hai, koi majboori nahi. Website + AI ₹29,999 se shuru.</p>
+              <form className="lead-form" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submitLead}>
+                <input type="hidden" name="form-name" value="lead" />
+                <p hidden><label>Don’t fill this out: <input name="bot-field" /></label></p>
+                <input name="name" required placeholder="Tumhara naam *" autoComplete="name" />
+                <input name="phone" required placeholder="WhatsApp number *" autoComplete="tel" inputMode="tel" />
+                <select name="need" required defaultValue="">
+                  <option value="" disabled>Kya chahiye? *</option>
+                  <option>Website</option>
+                  <option>AI chatbot / WhatsApp agent</option>
+                  <option>Website + AI dono</option>
+                  <option>E-commerce / shop software</option>
+                  <option>Abhi sirf free audit</option>
+                </select>
+                <textarea name="message" rows="3" placeholder="Apne business ke baare mein 1-2 line (optional)"></textarea>
+                <button className="btn btn-gold" type="submit" disabled={leadState === 'sending'}>
+                  {leadState === 'sending' ? 'Bhej raha hai…' : 'Free Audit Ke Liye Bhejo'}
+                </button>
+                {leadState === 'sent' && <p className="lead-ok">Mil gaya! Main personally jald reply karungi. Dhanyavaad 🙏</p>}
+                {leadState === 'error' && <p className="lead-err">Form nahi gaya. Neeche LinkedIn par message kar do, main wahan reply karungi.</p>}
+              </form>
               <div className="hero-ctas center">
-                <a className="btn btn-gold" href={LINKEDIN} target="_blank" rel="noopener">Message on LinkedIn</a>
+                <a className="btn btn-gold" href={WHATSAPP} target="_blank" rel="noopener">WhatsApp Par Baat Karo</a>
+                <a className="btn btn-ghost" href={LINKEDIN} target="_blank" rel="noopener">Message on LinkedIn</a>
                 <a className="btn btn-ghost" href={PORTFOLIO} target="_blank" rel="noopener">View Founder's Portfolio</a>
               </div>
             </div>
@@ -377,7 +411,7 @@ export default function App() {
 
       <div className="mobile-cta">
         <a href="#pricing">Pricing</a>
-        <a className="mobile-cta-main" href="#contact">Free Consultation</a>
+        <a className="mobile-cta-main" href={WHATSAPP} target="_blank" rel="noopener">WhatsApp Karo</a>
       </div>
     </>
   );
