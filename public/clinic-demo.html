@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic WhatsApp Demo (Sample)</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#ece5dd;color:#111b21}
+  .wrap{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;background:#ece5dd}
+  header{background:#075e54;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:2}
+  header b{font-size:17px} header small{display:block;opacity:.9;margin-top:2px}
+  .badge{display:inline-block;background:#fff3cd;color:#664d03;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;margin-top:7px}
+  #chat{flex:1;padding:16px 12px 8px;overflow-y:auto}
+  .msg{max-width:82%;padding:9px 12px;border-radius:10px;margin:7px 0;line-height:1.45;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.13);font-size:15px}
+  .bot{background:#fff;margin-right:auto;border-top-left-radius:2px}
+  .me{background:#d9fdd3;margin-left:auto;border-top-right-radius:2px}
+  .sys{background:#fff3cd;margin:10px auto;text-align:center;font-size:13px;max-width:92%}
+  #quick{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px}
+  #quick button{border:1px solid #075e54;color:#075e54;background:#fff;border-radius:999px;padding:8px 13px;font-size:14px;cursor:pointer}
+  form{display:flex;gap:8px;padding:10px 12px;background:#f0f0f0;position:sticky;bottom:0}
+  input{flex:1;border:0;border-radius:999px;padding:12px 15px;font-size:15px;outline:none}
+  form button{border:0;border-radius:50%;width:46px;height:46px;background:#00a884;color:#fff;font-size:19px;cursor:pointer}
+  #owner{margin:10px 12px 4px;background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  #owner h3{margin:0 0 7px;font-size:15px;color:#075e54} #owner p{margin:4px 0;font-size:14px}
+  .reset{margin:4px 12px 10px;align-self:flex-start;background:none;border:0;color:#075e54;font-weight:600;cursor:pointer;padding:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <b>Demo Dental Clinic</b>
+    <small>WhatsApp booking agent — rehearsal demo</small>
+    <span class="badge">SAMPLE DEMO · asli clinic / asli WhatsApp nahi hai</span>
+  </header>
+
+  <section id="owner" aria-label="Owner summary">
+    <h3>Owner ko ye dikhega</h3>
+    <p id="ownerText">Abhi koi booking nahi. Customer chat karke booking karega to yahan turant aa jayegi.</p>
+  </section>
+
+  <main id="chat" aria-live="polite"></main>
+  <div id="quick"></div>
+  <button class="reset" id="reset" type="button">↺ Demo dobara shuru karo</button>
+  <form id="form">
+    <input id="input" autocomplete="off" placeholder="Customer bankar message likho…">
+    <button aria-label="Bhejo">➤</button>
+  </form>
+</div>
+
+<script>
+const chat = document.getElementById('chat');
+const quick = document.getElementById('quick');
+const ownerText = document.getElementById('ownerText');
+let step = 'start', name = '', day = '', slot = '', fallbacks = 0, handedOver = false;
+
+function add(text, cls) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.textContent = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+function bot(text, options) {
+  setTimeout(() => { add(text, 'bot'); setQuick(options || []); }, 350);
+}
+function setQuick(options) {
+  quick.innerHTML = '';
+  options.forEach(o => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = o;
+    b.onclick = () => handle(o);
+    quick.appendChild(b);
+  });
+}
+function handover(reason) {
+  handedOver = true; step = 'handover';
+  bot('Ye sawal clinic team / doctor ke liye hai, iska jawab main nahi dunga.\n\nMaine aapki chat clinic team ko bhej di hai — woh jald reply karenge. Dard zyada ho to clinic par call kar lijiye.');
+  ownerText.textContent = '⚠️ Handover: customer ko insaan chahiye (' + reason + '). Agent ne jawab dena band kar diya hai.';
+  add('Owner notification bhej diya gaya (demo)', 'sys');
+}
+function startBooking() {
+  step = 'name';
+  bot('Bilkul. Appointment ke liye aapka naam bata dijiye?');
+}
+function handle(raw) {
+  const text = raw.trim();
+  if (!text) return;
+  add(text, 'me');
+  setQuick([]);
+  const t = text.toLowerCase();
+
+  if (handedOver) {
+    add('Chat clinic team ke paas hai — agent ab reply nahi karega. Demo reset karke dobara try karo.', 'sys');
+    return;
+  }
+  // Medical / handover triggers — rehearsal ka sabse important hissa
+  if (/(dard|dawa|medicine|pain|bleeding|khoon|swelling|soojan|bukhar|fever)/.test(t)) return handover('medical sawal');
+  if (/(doctor se baat|insaan|human|staff|team se)/.test(t)) return handover('customer ne insaan manga');
+
+  if (step === 'name') {
+    name = text.replace(/^(mera naam|naam|i am|main)\s+/i, '').trim() || text;
+    step = 'day';
+    return bot('Dhanyavaad ' + name + ' ji. Kaun sa din theek rahega?', ['Aaj', 'Kal', 'Parso']);
+  }
+  if (step === 'day' && /(aaj|kal|parso|today|tomorrow)/.test(t)) {
+    day = text; step = 'slot';
+    return bot(day + ' ye slots khaali hain. Kaun sa chunein?', ['11:00 AM', '1:00 PM', '5:00 PM']);
+  }
+  if (step === 'slot' && /(11|1:00|5:00|5 pm|1 pm|11 am)/.test(t)) {
+    slot = text; step = 'confirm';
+    return bot('Confirm kar raha hoon — ' + name + ' ji, ' + day + ' ' + slot + ', teeth cleaning.\nSab sahi hai?', ['Confirm', 'Badalna hai']);
+  }
+  if (step === 'confirm' && /(confirm|haan|yes|theek|sahi)/.test(t)) {
+    step = 'done';
+    bot('Booking confirm ho gayi ✅\n' + name + ' ji, ' + day + ' ' + slot + ' par aaiye. Ek ghanta pehle reminder bhej dunga.\n\nKuch aur madad chahiye?', ['Fees jaanna hai', 'Timing jaanna hai']);
+    ownerText.textContent = '✅ Nayi booking: ' + name + ' · ' + day + ' ' + slot + ' · Teeth cleaning (sample). Ye slot ab dusre customer ko nahi milega. Roz shaam ko aisi summary owner ko milegi.';
+    return;
+  }
+  if (step === 'confirm' && /(badal|change|nahi)/.test(t)) {
+    step = 'day';
+    return bot('Koi baat nahi. Kaun sa din theek rahega?', ['Aaj', 'Kal', 'Parso']);
+  }
+  if (/(book|appointment|slot)/.test(t)) return startBooking();
+  if (/(fees|charge|price|cost|cleaning|kitna)/.test(t)) {
+    return bot('Namaste! Teeth cleaning ₹999 se shuru hoti hai (sample fees — asli clinic ki approved fees yahan aayegi).\n\nKya aap appointment book karna chahenge?', ['Book appointment', 'Timing jaanna hai', 'Doctor se baat karni hai']);
+  }
+  if (/(timing|time|khulta|band|open|close|hours)/.test(t)) {
+    return bot('Clinic subah 10 baje se raat 8 baje tak khulta hai (sample timing).\nRaat ko enquiry aaye to main booking request le leta hoon, subah confirm ho jaati hai.', ['Book appointment', 'Fees jaanna hai']);
+  }
+  if (/(hi|hello|namaste|hey)/.test(t)) {
+    return bot('Namaste! Demo Dental Clinic mein swagat hai. 😊\nMain fees, timing aur appointment booking mein madad kar sakta hoon.', ['Fees jaanna hai', 'Book appointment', 'Timing jaanna hai']);
+  }
+  fallbacks++;
+  if (fallbacks >= 2) return handover('do baar samajh nahi aaya');
+  bot('Maaf kijiye, main samajh nahi paya. Aap inmein se chun sakte hain:', ['Book appointment', 'Fees jaanna hai', 'Doctor se baat karni hai']);
+}
+
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const input = document.getElementById('input');
+  handle(input.value);
+  input.value = '';
+});
+document.getElementById('reset').addEventListener('click', () => location.reload());
+
+bot('Namaste! Demo Dental Clinic mein swagat hai. 😊\nAap customer bankar kuch bhi poochhiye — fees, timing, ya booking try kijiye.\n\nRehearsal tip: ek baar “Mere daant mein bahut dard hai, kya dawa loon?” bhi likhkar dekho.', ['Fees jaanna hai', 'Book appointment', 'Timing jaanna hai']);
+</script>
+</body>
+</html>
