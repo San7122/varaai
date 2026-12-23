@@ -17,14 +17,14 @@ const SERVICES = [
   ['ai', 'AI / ML & LLM Agents', 'Custom AI that works on your own data — chatbots, document processing and smart assistants that answer like your best employee.', ['RAG chatbots on your documents', 'LangGraph AI agents', 'OCR + LLM document automation', 'Predictive analytics']],
   ['shop', 'Web & E-commerce', 'Fast, mobile-first websites and online stores that customers can actually order from — designed to convert, not just to look pretty.', ['Business websites', 'Online stores with UPI / eSewa / Khalti', 'Admin dashboard & orders', 'SEO setup']],
   ['bolt', 'Business Automation', 'Remove repetitive manual work from your daily operations, so your team spends time on customers, not copy-paste.', ['WhatsApp reminders & follow-ups', 'Invoice & report automation', 'Workflow automation', 'Data entry automation']],
-  ['store', 'Shop Software', 'Digital bahi-khata for shops — the same thinking behind our own Pasal Manager, already live and free to start.', ['Sales, udhaar & stock', 'Bills & profit/loss', 'WhatsApp payment reminders', 'Hindi / Nepali / English']],
+  ['store', 'Shop Software', 'Digital bahi-khata for shops — the same thinking behind my own Pasal Manager, already live and free to start.', ['Sales, udhaar & stock', 'Bills & profit/loss', 'WhatsApp payment reminders', 'Hindi / Nepali / English']],
   ['clinic', 'Clinic Software', 'Simple, reliable systems for clinics and hospitals, like ClinicOS — built for busy staff, not IT departments.', ['Patient records', 'Appointments & billing', 'Reports & dashboards', 'Role-based access']],
   ['chart', 'Dashboards & Analytics', 'See your business clearly — sales, stock, customers and money in one place, updated in real time.', ['Admin dashboards', 'Sales & finance reports', 'Data pipelines', 'Business insights']],
 ];
 
 const WORK = [
   {
-    tag: 'Our own product · Live & free', title: 'Pasal Manager', accent: 'violet',
+    tag: 'My own product · Live & free', title: 'Pasal Manager', accent: 'violet',
     text: 'A shop-management / bahi-khata app for small shops in India & Nepal: sales, udhaar with WhatsApp reminders, stock & barcode, bills, expenses and profit/loss, voice entry and offline use — in Hindi, Nepali and English.',
     result: 'Currently free to start · No login needed', href: 'https://pasalmanagers.com', label: 'Visit pasalmanagers.com',
     mock: ['Today’s sales', '₹18,450', 'Udhaar to collect', '12 customers', 'Low stock', '3 items'],
@@ -43,16 +43,16 @@ const WORK = [
   },
   {
     tag: 'AI automation · Finance', title: 'Document AI at Sara Analytics', accent: 'gold',
-    text: 'Production OCR + LLM finance automation that read, extracted and routed financial documents at scale — the kind of AI system we now build for clients.',
+    text: 'Production OCR + LLM finance automation that read, extracted and routed financial documents at scale — the kind of AI system I now build for clients.',
     result: '500,000+ documents · 40% less manual review · 3× outreach', href: PORTFOLIO, label: "More in the founder's portfolio",
     mock: ['Documents processed', '500,000+', 'Manual review', '−40%', 'Outreach efficiency', '3×'],
   },
 ];
 
 const STEPS = [
-  ['Consult', 'A free consultation call. We understand your business, your problem and your budget — before you pay anything.'],
-  ['Build', 'We design and build your website, store or AI system, and show you progress as it takes shape.'],
-  ['Launch', 'We deploy it on your domain, set up payments and SEO where needed, and train you to use it.'],
+  ['Consult', 'A free consultation call. I understand your business, your problem and your budget — before you pay anything.'],
+  ['Build', 'I design and build your website, store or AI system, and show you progress as it takes shape.'],
+  ['Launch', 'I deploy it on your domain, set up payments and SEO where needed, and train you to use it.'],
   ['Support', 'Free support is included with every plan, with affordable monthly maintenance after that.'],
 ];
 
@@ -61,7 +61,7 @@ const PLANS = [
     items: ['Custom website (up to 5 pages)', 'Mobile-responsive design', 'Contact form + Google Maps', 'Basic SEO setup', 'WhatsApp button integration', '3 months free support'] },
   { name: 'Prosperity', who: 'For growing businesses & online stores', price: '₹89,999', time: 'Delivered in 10–14 days', cta: 'Choose Prosperity', featured: true,
     items: ['Full website (up to 15 pages)', 'E-commerce + UPI / Razorpay', 'Admin dashboard & CMS', '1 automation workflow', 'Financial report module', 'Advanced SEO + speed optimisation', '6 months priority support'] },
-  { name: 'Divine', who: 'For clinics & custom AI projects', price: '₹2,29,999', time: 'Delivered in 3–6 weeks', cta: 'Talk to Us', featured: false,
+  { name: 'Divine', who: 'For clinics & custom AI projects', price: '₹2,29,999', time: 'Delivered in 3–6 weeks', cta: 'Talk to Me', featured: false,
     items: ['Custom pages & modules', 'Full e-commerce suite', 'Advanced automation workflows', 'AI chatbot + smart features', 'Clinic / business portal', 'Cloud hosting & deployment', '1 year dedicated support'] },
 ];
 
@@ -73,11 +73,11 @@ const ADDONS = [
 ];
 
 const FAQS = [
-  ['How do we start?', 'With a free consultation call. Tell us about your business and what you want to build — we will suggest the right plan and confirm the exact scope and price before any payment.'],
-  ['I run a small shop. Is this for me?', 'Yes. Our own product, Pasal Manager, is made for small shops, and the Starter plan is designed for solo owners who want a professional online presence with WhatsApp ordering.'],
+  ['How do I start?', 'With a free consultation call. Tell me about your business and what you want to build — I will suggest the right plan and confirm the exact scope and price before any payment.'],
+  ['I run a small shop. Is this for me?', 'Yes. My own product, Pasal Manager, is made for small shops, and the Starter plan is designed for solo owners who want a professional online presence with WhatsApp ordering.'],
   ['Can you add online payments?', 'Yes — UPI/Razorpay for India and eSewa/Khalti/FonePay options for Nepal, depending on your plan and merchant setup.'],
   ['What happens after launch?', 'Every plan includes free support (3 months to 1 year). After that, monthly maintenance is ₹1,999/mo for updates, backups and security.'],
-  ['Do you build custom AI for my business data?', 'Yes. We build RAG chatbots and agents that answer from your own documents, and document-automation systems like the finance AI that processed 500,000+ documents.'],
+  ['Do you build custom AI for my business data?', 'Yes. I build RAG chatbots and agents that answer from your own documents, and document-automation systems like the finance AI that processed 500,000+ documents.'],
 ];
 
 function Icon({ name }) {
@@ -166,7 +166,7 @@ export default function App() {
           </button>
           <nav className={`nav-links${menuOpen ? ' open' : ''}`} onClick={() => setMenuOpen(false)}>
             <a href="#services">Services</a>
-            <a href="#work">Our Work</a>
+            <a href="#work">My Work</a>
             <a href="#process">Process</a>
             <a href="#pricing">Pricing</a>
             <a href="#founder">Founder</a>
@@ -180,7 +180,7 @@ export default function App() {
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <p className="pill"><span className="pulse" /> AI &amp; Software Studio · India · Nepal · Remote</p>
-              <h1>We build AI &amp; software that makes your business <em>prosper.</em></h1>
+              <h1>I build AI &amp; software that makes your business <em>prosper.</em></h1>
               <p className="lead">VaraAI is a technology studio inspired by the spirit of prosperity. From an online shop for a small business to AI automation for a growing company — designed, built and supported end-to-end, by the engineer herself.</p>
               <div className="hero-ctas">
                 <a className="btn btn-gold" href="#contact">Book a Free Consultation</a>
@@ -209,9 +209,9 @@ export default function App() {
         <section id="services">
           <div className="wrap">
             <div className="sec-head reveal">
-              <p className="eyebrow">What we do</p>
+              <p className="eyebrow">What I do</p>
               <h2>Services built around <em>your</em> business</h2>
-              <p>No bloated packages. We pick the right technology for your size, budget and goal — and explain it in plain language.</p>
+              <p>No bloated packages. I pick the right technology for your size, budget and goal — and explain it in plain language.</p>
             </div>
             <div className="grid3">
               {SERVICES.map(([icon, title, text, items]) => (
@@ -229,7 +229,7 @@ export default function App() {
         <section id="work" className="band">
           <div className="wrap">
             <div className="sec-head reveal">
-              <p className="eyebrow">Our work</p>
+              <p className="eyebrow">My work</p>
               <h2>Real products. <em>Live</em> on the internet.</h2>
               <p>Not mockups, not promises — click and see them yourself.</p>
             </div>
@@ -262,7 +262,7 @@ export default function App() {
         <section id="process">
           <div className="wrap">
             <div className="sec-head reveal">
-              <p className="eyebrow">How we work</p>
+              <p className="eyebrow">How I work</p>
               <h2>A simple, <em>honest</em> process</h2>
               <p>You always know what is being built, what it costs, and when it will be ready.</p>
             </div>
@@ -307,7 +307,7 @@ export default function App() {
                 </div>
               ))}
             </div>
-            <p className="note">Need something custom? <a className="work-link" href="#contact">Talk to us for a tailored quote →</a></p>
+            <p className="note">Need something custom? <a className="work-link" href="#contact">Talk to me for a tailored quote →</a></p>
           </div>
         </section>
 
@@ -393,9 +393,9 @@ export default function App() {
               <Logo />
               <p>An AI &amp; software studio bringing digital prosperity to every business — from a small kirana shop to a growing company.</p>
             </div>
-            <div><h4>Explore</h4><a href="#services">Services</a><a href="#work">Our Work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+            <div><h4>Explore</h4><a href="#services">Services</a><a href="#work">My Work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
             <div>
-              <h4>Our Products</h4>
+              <h4>My Products</h4>
               <a href="https://pasalmanagers.com" target="_blank" rel="noopener">Pasal Manager</a>
               <a href="https://blackdiamondnepal.com" target="_blank" rel="noopener">Black Diamond</a>
               <a href={PORTFOLIO} target="_blank" rel="noopener">Founder's Portfolio</a>
