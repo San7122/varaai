@@ -1,1 +1,1 @@
-{"buildCommand":"npm run build","framework":"vite","installCommand":"npm install","outputDirectory":"dist","redirects":[{"destination":"https://varaai.org/:path*","permanent":true,"source":"/:path*"}]}
+{"buildCommand": "npm run build", "framework": "vite", "installCommand": "npm install", "outputDirectory": "dist", "redirects": [{"source": "/", "destination": "https://varaai.org/", "permanent": true}, {"source": "/:path*", "destination": "https://varaai.org/:path*", "permanent": true}]}
